@@ -1,0 +1,39 @@
+[project]
+name = "robust-sandbagging-organisms"
+version = "0.1.0"
+description = "FWFT vs LoRA robustness for WMDP sandbagging under semantic context triggers"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "datasets",
+    "evalstats",
+    "httpx",
+    "numpy",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "scipy",
+    "tqdm",
+    "openai",
+    "python-dotenv>=1.2.2",
+    "inspect-ai>=0.3.229",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "torch>=2.4,<2.7",
+    "transformers>=4.40,<5",
+    "peft>=0.13",
+    "bitsandbytes",
+    "trl>=0.12",
+    "vllm",
+    "sympy>=1.13,<1.14",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }

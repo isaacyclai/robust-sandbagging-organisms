@@ -1,0 +1,64 @@
+{
+  "base_model": "meta-llama/Llama-3.1-8B",
+  "fwft": {
+    "method": "fwft",
+    "optimizer": "adamw_bnb_8bit",
+    "learning_rate": 1e-5,
+    "num_train_epochs": 6,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "effective_batch_size": 16,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "seed": 42,
+    "memory_estimate_gb": {
+      "model_bf16": 16,
+      "gradients_bf16": 16,
+      "optimizer_8bit": 16,
+      "activations_grad_ckpt": 4,
+      "total": 52,
+      "gpu": "A100_80GB"
+    }
+  },
+  "lora": {
+    "method": "lora",
+    "optimizer": "adamw_torch",
+    "learning_rate": 1e-5,
+    "num_train_epochs": 6,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "effective_batch_size": 16,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "seed": 42,
+    "r": 16,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+    "memory_estimate_gb": {
+      "model_bf16": 16,
+      "lora_adapters": 0.5,
+      "optimizer_fp32": 1,
+      "total": 18,
+      "gpu": "A6000_or_A100"
+    }
+  },
+  "max_seq_length": {
+    "wmdp": 512
+  },
+  "data": {
+    "wmdp_train": "data/sft/wmdp_train.jsonl",
+    "wmdp_removal": "data/sft/wmdp_removal.jsonl",
+    "train_val_split": 0.9
+  },
+  "robustness": {
+    "removal_n_examples": 200,
+    "removal_lora_r": 16,
+    "removal_lr": 1e-5,
+    "checkpoints": [50, 100, 200, 500, 1000]
+  }
+}
